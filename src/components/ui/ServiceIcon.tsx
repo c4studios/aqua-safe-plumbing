@@ -1,3 +1,5 @@
+import type { JSX } from "react";
+
 /** Simple 24×24 line icons keyed by the `icon` id in src/content/services.ts. */
 const P = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
