@@ -69,7 +69,14 @@ export default function RootLayout({
   return (
     // suppressHydrationWarning: the inline script below stamps data-reveal on
     // <html> before React hydrates, which React would otherwise flag.
-    <html lang="en-AU" suppressHydrationWarning className={`${clash.variable} ${hanken.variable}`}>
+    // data-scroll-behavior: globals.css scrolls smoothly, and since Next 16 this
+    // attribute is what keeps a page change jumping straight to the top.
+    <html
+      lang="en-AU"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${clash.variable} ${hanken.variable}`}
+    >
       <head>
         {/* Scroll reveals hide their section until an observer fires. Set this
             here, synchronously, before the body paints: with JS the reveals

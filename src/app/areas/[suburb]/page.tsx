@@ -22,8 +22,8 @@ export function generateStaticParams() {
   return suburbs.map((s) => ({ suburb: s.slug }));
 }
 
-export function generateMetadata({ params }: { params: { suburb: string } }): Metadata {
-  const s = getSuburb(params.suburb);
+export async function generateMetadata({ params }: { params: Promise<{ suburb: string }> }): Promise<Metadata> {
+  const s = getSuburb((await params).suburb);
   if (!s) return {};
   return {
     title: `Plumber in ${s.name}`,
@@ -38,8 +38,8 @@ export function generateMetadata({ params }: { params: { suburb: string } }): Me
   };
 }
 
-export default function SuburbPage({ params }: { params: { suburb: string } }) {
-  const s = getSuburb(params.suburb);
+export default async function SuburbPage({ params }: { params: Promise<{ suburb: string }> }) {
+  const s = getSuburb((await params).suburb);
   if (!s) notFound();
 
   const { region } = suburbContext(s.name);

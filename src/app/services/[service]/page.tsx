@@ -21,8 +21,8 @@ export function generateStaticParams() {
   return allServices.map((s) => ({ service: s.slug }));
 }
 
-export function generateMetadata({ params }: { params: { service: string } }): Metadata {
-  const s = getService(params.service);
+export async function generateMetadata({ params }: { params: Promise<{ service: string }> }): Promise<Metadata> {
+  const s = getService((await params).service);
   if (!s) return {};
   return {
     title: `${s.title} in Perth`,
@@ -34,8 +34,8 @@ export function generateMetadata({ params }: { params: { service: string } }): M
   };
 }
 
-export default function ServicePage({ params }: { params: { service: string } }) {
-  const s = getService(params.service);
+export default async function ServicePage({ params }: { params: Promise<{ service: string }> }) {
+  const s = getService((await params).service);
   if (!s) notFound();
 
   // Enquiries go to the on-site form (prefilled with this service) rather than

@@ -33,8 +33,8 @@ export function generateStaticParams() {
   return regions.map((r) => ({ region: r.slug }));
 }
 
-export function generateMetadata({ params }: { params: { region: string } }): Metadata {
-  const r = getRegion(params.region);
+export async function generateMetadata({ params }: { params: Promise<{ region: string }> }): Promise<Metadata> {
+  const r = getRegion((await params).region);
   if (!r) return {};
   return {
     title: `Plumbers in ${r.name}, Perth`,
@@ -46,8 +46,8 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   };
 }
 
-export default function RegionPage({ params }: { params: { region: string } }) {
-  const r = getRegion(params.region);
+export default async function RegionPage({ params }: { params: Promise<{ region: string }> }) {
+  const r = getRegion((await params).region);
   if (!r) notFound();
 
   const featured = r.featured
